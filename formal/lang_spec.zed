@@ -1,0 +1,47 @@
+\begin{zed}
+  [MESSAGE]
+\end{zed}
+
+\begin{zed}
+  REPORT ::= ok | abusive\_language
+\end{zed}
+
+\begin{schema}{ChatFilter}
+  abusive : \power MESSAGE \\
+  sent : \power MESSAGE
+\where
+  sent \cap abusive = \emptyset
+\end{schema}
+
+\begin{schema}{InitChatFilter}
+  ChatFilter'
+\where
+  abusive' = \{ "badword" \} \\
+  sent' = \emptyset
+\end{schema}
+
+\begin{schema}{SendOK}
+  \Delta ChatFilter \\
+  m? : MESSAGE \\
+  r! : REPORT
+\where
+  m? \notin abusive \\
+  abusive' = abusive \\
+  sent' = sent \cup \{ m? \} \\
+  r! = ok
+\end{schema}
+
+\begin{schema}{AbusiveError}
+  \Xi ChatFilter \\
+  m? : MESSAGE \\
+  r! : REPORT
+\where
+  m? \in abusive \\
+  abusive' = abusive \\
+  sent' = sent \\
+  r! = abusive\_language
+\end{schema}
+
+\begin{zed}
+  Send \defs SendOK \lor AbusiveError
+\end{zed}
