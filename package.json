@@ -7,7 +7,7 @@
   "scripts": {
     "start": "node src/server.js",
     "test": "jest",
-    "test-clean": "--no-colors --noStackTrace"
+    "test-clean": "jest --no-colors --noStackTrace"
   },
   "dependencies": {
     "express": "^4.18.2"
